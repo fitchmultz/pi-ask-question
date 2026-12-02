@@ -2,7 +2,7 @@
 
 ## Quality standard
 
-This repository follows the [Strict Oxlint and Oxfmt Engineering Standard](docs/strict-oxlint-oxfmt-standard.md). The normal acceptance command is `npm run check`. Relaxing any applicable rule, option, or threshold requires a recorded quality exception under that standard's Section 2 in [docs/quality/quality-exceptions.md](docs/quality/quality-exceptions.md).
+This repository follows the [Strict Oxlint and Oxfmt Engineering Standard](https://fitchhub.com/standards/oxlint-oxfmt.md). Run `npm run check` before submitting a change. See [docs/quality/](docs/quality/) for the adopted version and the exceptions required by Section 2.
 
 ## Dependency maintenance
 

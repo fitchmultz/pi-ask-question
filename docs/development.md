@@ -15,15 +15,15 @@ The publishable implementation is [`extensions/ask-question.ts`](../extensions/a
 
 ## Quality toolchain
 
-[The Strict Oxlint and Oxfmt Engineering Standard](strict-oxlint-oxfmt-standard.md) governs lint, format, typechecking, and verification; [docs/quality/](quality/) holds the adoption and exception records. `npm run lint` runs Oxlint with type-aware rules (via `tsrs`), `npm run format`/`format:check` run Oxfmt, and `npm run lint:fix` applies safe lint fixes.
+[The Strict Oxlint and Oxfmt Engineering Standard](https://fitchhub.com/standards/oxlint-oxfmt.md) governs lint, format, typechecking, and verification; [docs/quality/](quality/) holds the adoption and exception records. `npm run lint` runs Oxlint with type-aware rules (via `tsrs`), `npm run format`/`format:check` run Oxfmt, and `npm run lint:fix` applies safe lint fixes.
 
 ## Check a change
 
 ```bash
-npm run check:compat # all behavior tests + typecheck + pack dry-run
+npm run check:compat
 ```
 
-`check:compat` delegates to `npm run check`, which runs the behavior tests, TypeScript checking, the Oxfmt format check, and an npm pack dry-run. No production build or `prepare` is needed.
+`check:compat` delegates to `npm run check`, which runs type-aware lint, the behavior tests, TypeScript checking, the Oxfmt format check, and an npm pack dry-run. No production build or `prepare` is needed.
 
 ### Test coverage
 

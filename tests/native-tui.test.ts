@@ -243,11 +243,15 @@ nodeTest(
         },
         { cwd: home, agentDir, sessionManager: pi.SessionManager.inMemory(home) },
       );
+      async function stopMode(mode: { stop: () => void | Promise<void> }): Promise<void> {
+        await mode.stop();
+      }
+
       const terminal = new MemoryTerminal();
       const mode = new pi.InteractiveMode(runtime, { terminal, initialThemeSetting: "dark" });
       cleanup = async () => {
         try {
-          mode.stop();
+          await stopMode(mode);
         } finally {
           await runtime.dispose();
         }
