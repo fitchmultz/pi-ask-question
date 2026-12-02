@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## 0.6.23 - 2026-12-02
+
+<!-- npm-release:unreleased:start -->
+<!-- npm-release:unreleased:end -->
+
+- Adopt Strict Oxlint and Oxfmt Engineering Standard v5.8 (#100) ([693d49a](https://github.com/fitchmultz/pi-ask-question/commit/693d49a862311bb1f6cb9f6e7e1e1390c43723d2))
+
+### What's Changed
+
+- Adopt Strict Oxlint and Oxfmt Engineering Standard v5.8 by @fitchmultz in https://github.com/fitchmultz/pi-ask-question/pull/100
+
+**Full Changelog**: https://github.com/fitchmultz/pi-ask-question/compare/v0.6.22...v0.6.23
+
 ## 0.6.22 - 2026-11-28
 
 <!-- npm-release:unreleased:start -->
