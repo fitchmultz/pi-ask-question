@@ -171,7 +171,6 @@ export function createAskQuestionTool(
     prepareArguments: prepareAskQuestionArguments,
     executionMode: "sequential",
 
-    // oxlint-disable-next-line eslint/max-params -- QX-001: defineTool's execute callback signature is fixed by the Pi SDK at five parameters.
     async execute(_toolCallId, params, signal, _onUpdate, ctx) {
       const questions = normalize(params);
       if (questions.length === 0) {

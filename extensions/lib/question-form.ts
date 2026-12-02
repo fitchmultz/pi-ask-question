@@ -459,31 +459,23 @@ export class QuestionForm implements Component, Focusable, FormView, ChannelHost
 
   private selectOption(data: string, question: NormalizedQuestion): void {
     const options = this.choices();
-    if (question.multiSelect && matchesKey(data, Key.space)) {
-      this.toggleSpaceSelection(question, options);
+    const toggle = question.multiSelect && matchesKey(data, Key.space);
+    if (!toggle && !this.keys.matches(data, "tui.select.confirm")) {
       return;
     }
-    if (this.keys.matches(data, "tui.select.confirm")) {
-      this.confirmOption(question, options);
-    }
-  }
-
-  private toggleSpaceSelection(question: NormalizedQuestion, options: string[]): void {
     const picked = options[this.option];
     if (picked === this.customOption()) {
       this.startCustomEdit(question);
-    } else if (picked !== undefined) {
+      return;
+    }
+    if (picked === undefined) {
+      return;
+    }
+    if (toggle) {
       this.toggleMultiChoice(question, picked);
-    }
-  }
-
-  private confirmOption(question: NormalizedQuestion, options: string[]): void {
-    const picked = options[this.option];
-    if (picked === this.customOption()) {
-      this.startCustomEdit(question);
-    } else if (picked !== undefined && question.multiSelect) {
+    } else if (question.multiSelect) {
       this.moveForwardIfAnswered(question);
-    } else if (picked !== undefined) {
+    } else {
       this.saveSingleAnswer(picked, false);
     }
   }
