@@ -327,11 +327,12 @@ export class QuestionForm implements Component, Focusable, FormView, ChannelHost
 
   applyRemoteAnswer(question: NormalizedQuestion, validated: ValidatedRemoteAnswer): void {
     if (validated.kind === "text") {
+      const trimmed = validated.text.trim();
       if (question.multiSelect) {
-        this.saveMultiCustomAnswer(question, validated.text.trim());
+        this.saveMultiCustomAnswer(question, trimmed);
         this.moveForwardIfAnswered(question);
       } else {
-        this.saveSingleAnswer(validated.text.trim(), true);
+        this.saveSingleAnswer(trimmed, !question.options.includes(trimmed));
       }
       return;
     }

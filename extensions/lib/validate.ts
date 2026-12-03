@@ -2,7 +2,7 @@
 
 /** Narrow an unknown value to a string-keyed record. */
 export function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 /** Check for a non-blank identifier string of at most 128 characters. */

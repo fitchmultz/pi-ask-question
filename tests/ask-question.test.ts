@@ -22,6 +22,7 @@ import type { AskQuestionDetails, QuestionResult } from "../extensions/lib/types
 /** The ask_question tool surface the tests exercise. */
 type AskTool = {
   readonly name: string;
+  readonly exposure?: string;
   readonly parameters: typeof AskQuestionParams;
   readonly executionMode?: string;
   readonly execute: (
@@ -1574,9 +1575,16 @@ nodeTest(
 );
 
 nodeTest(
-  "remote strings complete the actual TUI owner as literal custom answers, never option matches",
+  "remote single-select strings mark exact trimmed option matches wasCustom:false and other strings wasCustom:true",
   async () => {
-    for (const text of ["Yes", "yes please", "/grill-me on", "  界🙂, keep this\nliteral  "]) {
+    for (const [text, wasCustom] of [
+      ["Yes", false],
+      ["  Yes  ", false],
+      ["yes", true],
+      ["yes please", true],
+      ["/grill-me on", true],
+      ["  界🙂, keep this\nliteral  ", true],
+    ] as const) {
       const harness = remoteHarness();
       harness.events.on("pi-ask-question:result", () => {
         assert.equal(
@@ -1599,7 +1607,7 @@ nodeTest(
           id: "question_1",
           question: "Approve?",
           answer: text.trim(),
-          wasCustom: true,
+          wasCustom,
         },
       ]);
       harness.reply(target, "No");
@@ -1660,7 +1668,7 @@ nodeTest(
     harness.reply(target, "because, literally", "third");
     const result = await execution;
     assert.deepEqual(result.details.answers, [
-      { id: "parts", question: "First?", answer: "Yes", wasCustom: true },
+      { id: "parts", question: "First?", answer: "Yes", wasCustom: false },
       {
         id: "parts_2",
         question: "Which parts?",
@@ -2071,6 +2079,45 @@ nodeTest("ask_question call card counts questions in arguments Pi has not valida
     header({ questions: '[{"id": "cache_deletion", "question": "Delete the ca' }),
     "ask_question 0 questions",
   );
+  for (const malformed of [
+    undefined,
+    null,
+    "partial",
+    123,
+    [],
+    { question: 123, options: 456 },
+    { questions: [null] },
+    { questions: [{ question: 123 }] },
+  ]) {
+    assert.equal(header(malformed), "ask_question 0 questions");
+  }
+  assert.equal(
+    header({
+      questions: [null, { id: 99, question: "Valid?", options: [null, 123] }],
+    }),
+    "ask_question 1 question (question_2)",
+  );
+});
+
+nodeTest("reconciles ask_question exposure bidirectionally as UI binds and unbinds", async () => {
+  const harness = fakeHarness();
+  assert.equal(askTool(harness).exposure, undefined);
+
+  harness.setMode("print");
+  await eventHandler(harness, "session_start")({}, harness.ctx);
+  assert.equal(askTool(harness).exposure, "hidden");
+
+  harness.setMode("tui");
+  await eventHandler(harness, "session_start")({}, harness.ctx);
+  assert.equal(askTool(harness).exposure, "direct");
+
+  harness.setMode("print");
+  await eventHandler(harness, "before_agent_start")(promptEvent(), harness.ctx);
+  assert.equal(askTool(harness).exposure, "hidden");
+
+  harness.setMode("rpc");
+  await eventHandler(harness, "session_start")({}, harness.ctx);
+  assert.equal(askTool(harness).exposure, "direct");
 });
 
 nodeTest(

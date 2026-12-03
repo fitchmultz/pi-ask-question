@@ -450,5 +450,58 @@ nodeTest(
         });
       });
     }
+
+    await t.test("headless bind followed by UI bind re-exposes ask_question", async () => {
+      await withIsolatedProfile(async (home, agentDir) => {
+        const pi = await import("@earendil-works/pi-coding-agent");
+        const runtime = await openSdkSession(pi, {
+          home,
+          agentDir,
+          sessionManager: pi.SessionManager.inMemory(home),
+          model: "probe",
+          extensionFactories: [
+            (api) => {
+              api.registerProvider("probe", {
+                baseUrl: endpoint.url,
+                apiKey: "probe-key",
+                api: "openai-completions",
+                models: [
+                  {
+                    id: "probe",
+                    name: "probe",
+                    reasoning: false,
+                    input: ["text"],
+                    contextWindow: 100_000,
+                    maxTokens: 1000,
+                    cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+                  },
+                ],
+              });
+            },
+          ],
+        });
+        try {
+          await runtime.session.bindExtensions({ mode: "print" });
+          const beforeHeadless = endpoint.requests.length;
+          await runtime.session.prompt("headless turn");
+          assert.equal(endpoint.requests.length, beforeHeadless + 1);
+          assert.ok(!declaredTools(endpoint.requests.at(-1) ?? "").includes("ask_question"));
+
+          // Bind a real UI context later on the same session and verify ask_question returns.
+          await runtime.session.bindExtensions({
+            mode: "rpc",
+            uiContext: { ...runtime.session.extensionRunner.getUIContext() },
+          });
+          const beforeUi = endpoint.requests.length;
+          await runtime.session.prompt("ui turn");
+          assert.equal(endpoint.requests.length, beforeUi + 1);
+          const uiBody = endpoint.requests.at(-1) ?? "";
+          assert.ok(declaredTools(uiBody).includes("ask_question"));
+          assert.equal(uiBody.match(/For ask_question,/g)?.length, 3);
+        } finally {
+          await runtime.dispose();
+        }
+      });
+    });
   },
 );
