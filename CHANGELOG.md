@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## 0.6.24 - 2026-12-03
+
+<!-- npm-release:unreleased:start -->
+<!-- npm-release:unreleased:end -->
+
+- Update to Pi 1.8.0 (PEA-241) (#101) ([e268c86](https://github.com/fitchmultz/pi-ask-question/commit/e268c8604f5dd9990d14698ec19cd0124a87a9b7))
+
+### What's Changed
+
+- Update to Pi 1.8.0 (PEA-241) by @fitchmultz in https://github.com/fitchmultz/pi-ask-question/pull/101
+- fix: guard streaming renderAskCall, preserve remote predefined wasCustom:false, and reconcile UI exposure (PAQ-203) by @fitchmultz in https://github.com/fitchmultz/pi-ask-question/pull/102
+
+**Full Changelog**: https://github.com/fitchmultz/pi-ask-question/compare/v0.6.23...v0.6.24
+
 ## 0.6.23 - 2026-12-02
 
 <!-- npm-release:unreleased:start -->
