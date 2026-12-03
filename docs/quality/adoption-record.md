@@ -2,7 +2,7 @@
 
 - Repository: `fitchmultz/pi-ask-question`
 - Adopted standard: [Strict Oxlint and Oxfmt Engineering Standard v5.8](https://fitchhub.com/standards/oxlint-oxfmt/v5.8.md)
-- Supported runtimes: Node.js 24.22.3 (24.x) or 26.13.1 and later. The development lockfile uses Pi and Pi TUI 1.7.0; CI separately qualifies the current official and maintained fork hosts.
+- Supported runtimes: Node.js 24.22.3 (24.x) or 26.13.1 and later. The development lockfile uses Pi and Pi TUI 1.8.0; CI separately qualifies the current official and maintained fork hosts.
 - Package manager: npm 12 (`packageManager: npm@12.2.0`)
 
 ## Toolchain
