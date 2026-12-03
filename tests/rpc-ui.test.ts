@@ -89,7 +89,6 @@ function startRpc(fixtureSource: string, cliArgs: string[] = []) {
         PI_CODING_AGENT_DIR: agentDir,
         PI_PACKAGE_DIR: packageDir,
         PI_OFFLINE: "1",
-        PI_TELEMETRY: "0",
       },
       stdio: ["pipe", "pipe", "pipe"],
     },
