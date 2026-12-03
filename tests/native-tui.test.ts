@@ -609,8 +609,8 @@ nodeTest(
               assert.equal(answerAt(details, 0).answer, "Yes");
               assert.equal(
                 answerAt(details, 0).wasCustom,
-                true,
-                "An exact option string is still literal custom input",
+                false,
+                "An exact predefined option string keeps wasCustom:false",
               );
               assert.deepEqual(answerAt(details, 1).selectedOptions, ["B, C", "A"]);
               assert.equal(lastOf(receipts).status, "answered");

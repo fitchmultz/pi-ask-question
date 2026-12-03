@@ -75,7 +75,7 @@ Pi offers `ask_question` to the model only in a session that can show a question
 | Print mode (`-p`) and JSON mode                            | Not offered    |
 | SDK session without a UI context, such as a subagent child | Not offered    |
 
-In a session without a UI, the extension registers the tool again with `exposure: "hidden"`. Requests then carry no `ask_question` declaration and no `ask_question` rule lines, and scripts and other tools cannot call it. `--tools`, `defaultTools`, and a resumed journal do not bring it back in that session. Sessions with a UI are unchanged.
+In a session without a UI, the extension registers the tool again with `exposure: "hidden"`. Requests then carry no `ask_question` declaration and no `ask_question` rule lines, and scripts and other tools cannot call it. `--tools`, `defaultTools`, and a resumed journal do not bring it back in that session. If that runtime later binds a UI context, the extension restores `exposure: "direct"`. Sessions that start with a UI are unchanged.
 
 A journal that declared `ask_question` and is resumed without a UI records the tool as removed at its next request. Pi keeps a removed tool removed, so the tool stays off when that journal is opened with a UI again. Start that session with `--tools +ask_question` to offer it again.
 
@@ -170,7 +170,7 @@ Events:
 ```
 
 - Freeze all three target fields from `waiting`; never retarget a delayed reply. `promptId` is unique per tool call, `questionId` is the normalized answer ID, and `revision` changes on active-question or saved-answer changes.
-- A string is the same custom answer as typing locally: outer whitespace is trimmed, but even an exact option label remains custom text. No fuzzy option matching, comma splitting, or command expansion.
+- For single-select, a string whose trimmed text matches an option label exactly is recorded as that option (`wasCustom: false`); any other string is recorded as a custom answer (`wasCustom: true`). Outer whitespace is trimmed, with no fuzzy option matching, comma splitting, or command expansion.
 - An array is allowed only for multi-select: a nonempty set of unique, **exact** existing option labels. It replaces the selected set, preserving array order and labels containing commas. A string for multi-select saves its custom choice alongside existing selections.
 - Answers are limited to 16,384 UTF-16 code units (summed across an array). `requestId` must be nonblank and at most 128 code units; use a new ID for each commit. At most 1,024 commits are accepted per prompt.
 - `answered` is emitted only after the owner applies the answer. Remote commits advance to the next question and submit once every question has an answer. Keyboard-only workflows retain the review and manual submission.

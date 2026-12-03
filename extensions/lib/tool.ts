@@ -8,7 +8,6 @@ import {
   type ToolDefinition,
 } from "@earendil-works/pi-coding-agent";
 import { replaceControlCharacters, Text, type Component } from "@earendil-works/pi-tui";
-import type { Static } from "typebox";
 import { askWithDialogs } from "./ask-dialogs.ts";
 import { askWithKeyboard } from "./ask-keyboard.ts";
 import { formatAnswer, normalize, summarize } from "./normalize.ts";
@@ -53,17 +52,12 @@ function createQuestionTimeout(): {
 }
 
 /**
- * Pi draws the call from the model's arguments before it validates them, so a list field can hold
- * another type. A list sent as one JSON string is read as the tool reads it. The header shows the
- * questions that have text and their ids, and reads no options.
+ * Pi draws the call from the model's arguments before it validates them, so arguments or list
+ * items may be missing or hold another type. A list sent as one JSON string is read as the tool
+ * reads it. The header shows the questions that have text and their ids.
  */
-function renderAskCall(args: Static<typeof AskQuestionParams>, theme: Theme): Component {
-  const { options: _options, questions: list, ...single } = prepareAskQuestionArguments(args);
-  const questions = normalize(
-    Array.isArray(list)
-      ? { ...single, questions: list.map(({ options: _nested, ...shown }) => shown) }
-      : single,
-  );
+function renderAskCall(args: unknown, theme: Theme): Component {
+  const questions = normalize(prepareAskQuestionArguments(args));
   const count = questions.length;
   const labels = questions.map((question) => replaceControlCharacters(question.id)).join(", ");
   let text = theme.fg("toolTitle", theme.bold("ask_question "));

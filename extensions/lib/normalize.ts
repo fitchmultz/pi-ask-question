@@ -5,16 +5,16 @@ import {
   TIMEOUT_MESSAGE,
   type Answer,
   type NormalizedQuestion,
-  type Question,
 } from "./types.ts";
+import { isRecord } from "./validate.ts";
 
-/** Trim a value and drop empty results; undefined passes through. */
-export function clean(value: string | undefined): string | undefined {
-  const trimmed = value?.trim();
-  if (trimmed === undefined || trimmed.length === 0) {
+/** Trim a string value and drop empty results; non-strings and blanks return undefined. */
+export function clean(value: unknown): string | undefined {
+  if (typeof value !== "string") {
     return undefined;
   }
-  return trimmed;
+  const trimmed = value.trim();
+  return trimmed.length === 0 ? undefined : trimmed;
 }
 
 /** Add a numeric suffix until the label no longer collides with existing options. */
@@ -26,51 +26,62 @@ export function uniqueOptionLabel(label: string, options: string[]): string {
   return result;
 }
 
-/** Normalize schema input into complete, deduplicated questions. */
-export function normalize(params: {
-  question?: string;
-  options?: string[];
-  multiSelect?: boolean;
-  questions?: Question[];
-}): NormalizedQuestion[] {
-  const questions = params.questions;
-  const raw =
-    questions !== undefined && questions.length > 0
-      ? questions
-      : [
-          {
-            id: "question_1",
-            question: params.question ?? "",
-            options: params.options,
-            multiSelect: params.multiSelect,
-          },
-        ];
+function normalizeOptions(options: unknown): string[] {
+  if (!Array.isArray(options)) {
+    return [];
+  }
+  return Array.from(options)
+    .map(clean)
+    .filter((option): option is string => option !== undefined);
+}
 
+function rawQuestions(params: Record<string, unknown>): unknown[] {
+  if (Array.isArray(params.questions) && params.questions.length > 0) {
+    return Array.from(params.questions);
+  }
+  return [
+    {
+      id: "question_1",
+      question: params.question,
+      options: params.options,
+      multiSelect: params.multiSelect,
+    },
+  ];
+}
+
+function nextQuestionId(rawId: unknown, index: number, assigned: Set<string>): string {
+  const baseId = clean(rawId) ?? `question_${index + 1}`;
+  let id = baseId;
+  let suffix = 2;
+  while (assigned.has(id)) {
+    id = `${baseId}_${suffix}`;
+    suffix += 1;
+  }
+  assigned.add(id);
+  return id;
+}
+
+/** Normalize validated or streaming tool input into complete, deduplicated questions. */
+export function normalize(params: unknown): NormalizedQuestion[] {
+  if (!isRecord(params)) {
+    return [];
+  }
   const assigned = new Set<string>();
   const result: NormalizedQuestion[] = [];
 
-  for (const [index, question] of raw.entries()) {
-    const text = clean(question.question);
+  for (const [index, entry] of rawQuestions(params).entries()) {
+    if (!isRecord(entry)) {
+      continue;
+    }
+    const text = clean(entry.question);
     if (text === undefined) {
       continue;
     }
-
-    const baseId = clean(question.id) ?? `question_${index + 1}`;
-    let id = baseId;
-    let suffix = 2;
-    while (assigned.has(id)) {
-      id = `${baseId}_${suffix}`;
-      suffix += 1;
-    }
-    assigned.add(id);
-
     result.push({
-      id,
+      id: nextQuestionId(entry.id, index, assigned),
       question: text,
-      options: (question.options ?? [])
-        .map(clean)
-        .filter((option): option is string => option !== undefined),
-      multiSelect: question.multiSelect === true,
+      options: normalizeOptions(entry.options),
+      multiSelect: entry.multiSelect === true,
     });
   }
 
