@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## 0.6.25 - 2026-12-04
+
+<!-- npm-release:unreleased:start -->
+<!-- npm-release:unreleased:end -->
+
+- ci: standardize fleet automation refs and Node tooling (#103) ([1ac30bd](https://github.com/fitchmultz/pi-ask-question/commit/1ac30bd28a1c971e2f2845efdb3f2a73b5f3a268))
+
+### What's Changed
+
+- ci: standardize fleet automation refs and Node tooling by @fitchmultz in https://github.com/fitchmultz/pi-ask-question/pull/103
+- perf: read session branch metadata without hydrating archived images by @fitchmultz in https://github.com/fitchmultz/pi-ask-question/pull/104
+
+**Full Changelog**: https://github.com/fitchmultz/pi-ask-question/compare/v0.6.24...v0.6.25
+
 ## 0.6.24 - 2026-12-03
 
 <!-- npm-release:unreleased:start -->
