@@ -4,6 +4,7 @@ import type {
   BeforeAgentStartEventResult,
   ExtensionAPI,
   ExtensionContext,
+  SessionEntry,
 } from "@earendil-works/pi-coding-agent";
 import type { AutocompleteItem } from "@earendil-works/pi-tui";
 import { isRecord } from "./validate.ts";
@@ -13,6 +14,10 @@ type GrillMeState = {
 };
 
 type GrillMeAction = "toggle" | "enable" | "disable" | "status" | "invalid";
+
+type DeferredBranchManager = {
+  getBranch: (fromId?: string, options?: { images: "defer" }) => SessionEntry[];
+};
 
 const GRILL_ME_STATE_TYPE = "ask-question.grill-me";
 const GRILL_ME_STATUS_KEY = "ask-question.grill-me";
@@ -96,7 +101,8 @@ export function registerGrillMe(pi: ExtensionAPI): void {
   }
 
   function restoreGrillMeMode(ctx: ExtensionContext): void {
-    grillMeMode = restoreGrillMeState(ctx.sessionManager.getBranch());
+    const manager: DeferredBranchManager = ctx.sessionManager;
+    grillMeMode = restoreGrillMeState(manager.getBranch(undefined, { images: "defer" }));
   }
 
   pi.registerCommand("grill-me", {

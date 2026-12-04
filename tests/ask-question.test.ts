@@ -2240,8 +2240,9 @@ nodeTest("grill-me toggles, persists, and updates footer status", async () => {
   assert.deepEqual(harness.statuses.at(-1), { key: "ask-question.grill-me", text: undefined });
 });
 
-nodeTest("grill-me restores last valid branch state after reload", async () => {
+nodeTest("grill-me restores last valid branch state after reload", async (t) => {
   const harness = fakeHarness();
+  const getBranch = t.mock.method(harness.ctx.sessionManager, "getBranch");
   harness.entries.push(
     { type: "custom", customType: "ask-question.grill-me", data: { enabled: false } },
     { type: "custom", customType: "ask-question.grill-me", data: { enabled: "yes" } },
@@ -2249,6 +2250,7 @@ nodeTest("grill-me restores last valid branch state after reload", async () => {
   );
 
   await eventHandler(harness, "session_start")({}, harness.ctx);
+  assert.deepEqual(getBranch.mock.calls[0]?.arguments, [undefined, { images: "defer" }]);
   assert.deepEqual(harness.statuses.at(-1), { key: "ask-question.grill-me", text: "grill-mode" });
 
   const event = promptEvent();
