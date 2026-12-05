@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## 0.6.26 - 2026-12-05
+
+<!-- npm-release:unreleased:start -->
+<!-- npm-release:unreleased:end -->
+
+- docs: add archive notice pointing to active home (#105) ([874d817](https://github.com/fitchmultz/pi-ask-question/commit/874d81747ea6bd8d6728ba8c442a039ac58d51df))
+
+### What's Changed
+
+- docs: add archive notice by @fitchmultz in https://github.com/fitchmultz/pi-ask-question/pull/105
+
+**Full Changelog**: https://github.com/fitchmultz/pi-ask-question/compare/v0.6.25...v0.6.26
+
 ## 0.6.25 - 2026-12-04
 
 <!-- npm-release:unreleased:start -->

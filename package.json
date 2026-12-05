@@ -1,6 +1,6 @@
 {
   "name": "@fitchmultz/pi-ask-question",
-  "version": "0.6.25",
+  "version": "0.6.26",
   "description": "Pi extension that adds an interactive ask_question tool and /grill-me pressure-test mode",
   "keywords": [
     "ask-question",
