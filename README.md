@@ -1,5 +1,7 @@
 # pi-ask-question
 
+> **Archived:** Active maintenance moved into [fitchmultz/pi-fitch-kit](https://github.com/fitchmultz/pi-fitch-kit). Existing npm releases remain published.
+
 This [Pi](https://github.com/earendil-works/pi) extension asks for your decisions before the agent continues a task. Use `/grill-me` to guide the agent through unclear requirements.
 
 ![Pi calls ask_question, shows choices, and returns your answer to the agent. Ten minutes without interaction returns an AFK reply.](.github/readme/question-flow.png)
